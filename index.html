@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="pageTitle">Attar: the seasoning formulation bench</title>
+<meta id="pageDesc" name="description" content="Attar is a Windows desktop bench for seasoning and spice-blend R&D: formulas, checks with sources, Codex additive limits, sodium targets, label drafts and specification sheets. English and Arabic. Works offline.">
+<!-- EDIT BEFORE PUBLISHING: every [bracketed] item and the two links marked BUY and DOWNLOAD. -->
+<script>document.documentElement.className='js'</script>
+<style>
+@font-face{font-family:K;font-weight:700;src:url(fonts/reem-kufi-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:R;font-weight:400;src:url(fonts/readex-pro-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:R;font-weight:600;src:url(fonts/readex-pro-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:R;src:url(fonts/readex-pro-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:R;font-weight:600;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:K;font-weight:700;src:url(fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+:root{
+ --rail:#0f2e25;--rail2:#173f33;--saffron:#f2a900;--sumac:#a3213a;
+ --ink:#11211c;--soft:#566760;--line:#dde6e1;--wash:#f1f5f3;--paper:#fff;
+ --settle:cubic-bezier(.16,1.04,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 R,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:K,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.lattice{background-color:var(--rail);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f2a900' stroke-opacity='.10' stroke-width='1.3'%3E%3Crect x='21' y='21' width='30' height='30'/%3E%3Crect x='21' y='21' width='30' height='30' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E")}
+
+/* ---------- the grind line: scroll progress, drawn like a spice trail ---------- */
+.grind{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:transparent;pointer-events:none}
+.grind i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8C6C3F,#C8402A 35%,var(--saffron));box-shadow:0 0 12px rgba(242,169,0,.5)}
+
+/* ---------- nav ---------- */
+header{color:#e6efea;position:relative}
+.bar{position:sticky;top:0;z-index:50;transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s}
+.bar.stuck{background:rgba(15,46,37,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(242,169,0,.25)}
+nav{display:flex;align-items:center;gap:24px;padding:20px 0;transition:padding .35s ease}
+.bar.stuck nav{padding:12px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 26px K,sans-serif;text-decoration:none;margin-right:auto;color:#e6efea}
+nav .brand svg{width:34px;height:34px;transition:transform .8s var(--settle)}
+nav .brand:hover svg{transform:rotate(45deg)}
+nav a.l{text-decoration:none;font-size:15px;opacity:.85;position:relative;padding:4px 0}
+nav a.l::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--saffron);transition:right .3s var(--settle)}
+nav a.l:hover{opacity:1}nav a.l:hover::after{right:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent;transition:transform .25s var(--settle),box-shadow .25s ease,background .25s,color .25s,border-color .25s;will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.sa{background:var(--saffron);color:#231800;box-shadow:0 6px 20px -8px rgba(242,169,0,.8)}
+.btn.sa:hover{box-shadow:0 12px 28px -10px rgba(242,169,0,.95)}
+.btn.ln{border-color:rgba(230,239,234,.45);color:#e6efea}
+.btn.ln:hover{border-color:var(--saffron);color:var(--saffron)}
+.btn.dk{background:var(--rail);color:#e6efea}
+.btn.dk:hover{background:var(--rail2)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:56px;align-items:center;padding:64px 0 96px}
+.hero h1{font-size:clamp(40px,5.2vw,62px)}
+.hero .ar{font-size:22px;color:var(--saffron);display:block;margin-bottom:10px}
+.hero p{font-size:19px;color:#c8d8d0;max-width:34em;margin:20px 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .fine{font-size:14px;color:#9fb8ad;margin-top:16px}
+.hero .fine b{color:#cfe0d8;font-weight:600}
+
+/* the jar: the one piece of theatre on the page */
+.jarwrap{display:flex;gap:22px;align-items:center;justify-content:center}
+.jar{width:208px;flex:0 0 208px;cursor:pointer}
+.jar .glass{fill:rgba(255,255,255,.04);stroke:rgba(230,239,234,.3);stroke-width:2}
+.jar .cap{fill:url(#cap);stroke:rgba(242,169,0,.85);stroke-width:1.4}
+.jar .lay{transform-box:fill-box;transform-origin:50% 100%}
+.js .jar .lay{opacity:0;transform:translateY(-46px) scaleY(.35)}
+.jar.pour .lay{animation:drop .78s var(--settle) forwards;animation-delay:var(--d)}
+@keyframes drop{0%{opacity:0;transform:translateY(-46px) scaleY(.35)}55%{opacity:1}70%{transform:translateY(0) scaleY(1.09)}100%{opacity:1;transform:translateY(0) scaleY(1)}}
+.jar .shine{fill:url(#sh);pointer-events:none}
+.legend{list-style:none;margin:0;padding:0;font-size:14px;color:#c8d8d0;min-width:0}
+.legend li{display:flex;align-items:center;gap:9px;padding:3.5px 0;opacity:0;transform:translateX(-10px)}
+.jar-on .legend li{animation:slidein .5s var(--settle) forwards;animation-delay:var(--d)}
+@keyframes slidein{to{opacity:1;transform:none}}
+.legend b{width:11px;height:11px;border-radius:3px;flex:0 0 11px;box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
+.legend span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend em{font-style:normal;color:#8fa89d;margin-left:auto;padding-left:10px;font-variant-numeric:tabular-nums}
+.jarcap{font-size:13px;color:#8fa89d;text-align:center;margin-top:14px}
+.jarcap u{text-decoration:none;border-bottom:1px dotted rgba(242,169,0,.6);color:var(--saffron);cursor:pointer}
+
+/* ---------- counters ---------- */
+.nums{background:var(--rail2);color:#e6efea;border-top:1px solid rgba(242,169,0,.22)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-top:34px;padding-bottom:34px}
+.nums div{text-align:center}
+.nums b{display:block;font:700 40px K,sans-serif;color:var(--saffron);font-variant-numeric:tabular-nums}
+.nums span{font-size:14.5px;color:#a9c2b7}
+
+/* ---------- reveal system (one motion, used sparingly) ---------- */
+.js .rv{opacity:0;transform:translateY(22px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease var(--d,0s),transform .9s var(--settle) var(--d,0s)}
+.js .shotrv{opacity:0;transform:translateY(40px) scale(.985)}
+.js .shotrv.in{opacity:1;transform:none;transition:opacity .8s ease,transform 1.1s var(--settle)}
+
+section{padding:88px 0}
+.kick{max-width:44em}
+.kick h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
+.kick p{color:var(--soft);font-size:18px}
+.eyebrow{font:600 13px R,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-bottom:12px}
+
+/* big screenshot */
+.stage{margin-top:-64px;position:relative;z-index:2}
+.stage .frame{box-shadow:0 44px 90px -40px rgba(17,33,28,.7)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px;counter-reset:s}
+.steps div{border-top:3px solid var(--line);padding-top:14px;transition:border-color .45s ease}
+.steps div.in{border-top-color:var(--saffron)}
+.steps div::before{counter-increment:s;content:counter(s);font:700 15px K,sans-serif;color:var(--soft)}
+.steps h3{font-size:21px;margin:4px 0 6px}
+.steps p{margin:0;color:var(--soft);font-size:16px}
+
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;margin-top:84px}
+.feat.flip > :first-child{order:2}
+.feat h3{font-size:30px;margin-bottom:12px}
+.feat p{color:var(--soft)}
+.feat ul{padding-left:20px;color:var(--soft);margin:12px 0 0}.feat li{margin:5px 0}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.tags li{margin:0;font:600 13.5px R,sans-serif;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:7px 13px;opacity:0;transform:translateY(7px);transition:opacity .5s ease,transform .5s var(--settle)}
+.in .tags li{opacity:1;transform:none}
+.in .tags li:nth-child(2){transition-delay:.07s}.in .tags li:nth-child(3){transition-delay:.14s}.in .tags li:nth-child(4){transition-delay:.21s}
+@media (prefers-reduced-motion:reduce){.tags li{opacity:1;transform:none}}
+.frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px -24px rgba(17,33,28,.35);transition:transform .5s var(--settle),box-shadow .5s ease}
+.frame:hover{transform:translateY(-6px);box-shadow:0 34px 70px -28px rgba(17,33,28,.5)}
+.frame img{display:block;width:100%;height:auto}
+
+/* radar that draws itself */
+.radar{display:block;width:100%;max-width:330px;margin:0 auto}
+.radar .grid{fill:none;stroke:var(--line)}
+.radar.dark .grid,.radar.dark .ax{stroke:rgba(230,239,234,.18)}
+.radar.dark text{fill:#9fb8ad}
+.profile-band{padding:76px 0;border-top:1px solid rgba(242,169,0,.2)}
+@media (max-width:980px){.profile-band .wrap{grid-template-columns:1fr}}
+.radar .ax{stroke:var(--line);stroke-width:1}
+.radar .poly{fill:rgba(242,169,0,.22);stroke:var(--saffron);stroke-width:2.4;transform-box:fill-box;transform-origin:50% 50%}
+.js .radar .poly{transform:scale(.04);opacity:0}
+.radar.in .poly{animation:bloom 1.15s var(--settle) .15s forwards}
+@keyframes bloom{to{transform:scale(1);opacity:1}}
+.radar text{font:500 11px R,sans-serif;fill:var(--soft)}
+
+.src{background:var(--wash)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.cols h3{font-size:20px;margin-bottom:6px}.cols p{margin:0;color:var(--soft);font-size:16px}
+
+/* ---------- pricing ---------- */
+.price-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.toggle{display:inline-flex;position:relative;background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:5px;gap:2px}
+.toggle button{position:relative;z-index:2;border:0;background:none;font:600 15px R,sans-serif;color:var(--soft);padding:9px 18px;border-radius:999px;cursor:pointer;transition:color .3s ease;white-space:nowrap}
+.toggle button[aria-pressed=true]{color:#231800}
+.toggle .pill{position:absolute;z-index:1;top:5px;bottom:5px;border-radius:999px;background:var(--saffron);transition:left .42s var(--settle),width .42s var(--settle);box-shadow:0 4px 14px -6px rgba(242,169,0,.9)}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.plan{position:relative;border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:10px;background:#fff;overflow:hidden;transition:transform .4s var(--settle),box-shadow .4s ease,border-color .4s}
+.plan::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#8C6C3F,#C8402A,var(--saffron));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--settle)}
+.plan:hover{transform:translateY(-6px);box-shadow:0 26px 54px -28px rgba(17,33,28,.45)}
+.plan:hover::before{transform:scaleX(1)}
+.plan.main{border:2px solid var(--rail)}
+.plan.main::before{transform:scaleX(1)}
+.plan h3{font-size:22px}
+.tagline{color:var(--soft);font-size:15px;margin:-4px 0 2px}
+.amt{font:700 40px K,sans-serif;font-variant-numeric:tabular-nums;line-height:1.1;transition:opacity .22s ease,transform .22s ease}
+.amt.swap{opacity:0;transform:translateY(-8px)}
+.amt small{font:400 15px R,sans-serif;color:var(--soft)}
+.plan ul{padding-left:18px;margin:6px 0 14px;color:var(--soft);font-size:15.5px;flex:1}
+.plan li{margin:4px 0}
+.ribbon{position:absolute;top:20px;right:-44px;transform:rotate(45deg);background:var(--sumac);color:#fff;font:600 11.5px R,sans-serif;padding:6px 48px;letter-spacing:.05em;text-align:center}
+.pricenote{color:var(--soft);font-size:15px;margin-top:18px;max-width:60em}
+.pricenote b{color:var(--ink)}
+
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:'';width:9px;height:9px;border-right:2px solid var(--saffron);border-bottom:2px solid var(--saffron);transform:rotate(-45deg);transition:transform .3s var(--settle);flex:0 0 9px}
+.faq details[open] summary::before{transform:rotate(45deg)}
+.faq p{color:var(--soft);margin:10px 0 0 21px;max-width:48em}
+
+footer{color:#c8d8d0;padding:44px 0;font-size:14.5px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+footer a{text-decoration:none;border-bottom:1px solid rgba(200,216,208,.35)}
+footer a:hover{color:var(--saffron);border-color:var(--saffron)}
+
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr;gap:40px;padding-bottom:72px}
+ .feat{grid-template-columns:1fr;gap:28px}.feat.flip > :first-child{order:0}
+ .steps,.cols,.price{grid-template-columns:1fr 1fr}
+ .nums .wrap{grid-template-columns:1fr 1fr}
+ nav a.l{display:none}
+ .stage{margin-top:-40px}
+}
+@media (max-width:620px){
+ .steps,.cols,.price{grid-template-columns:1fr}
+ .jarwrap{flex-direction:column}
+ .jar{flex-basis:auto;width:176px}
+ .legend{font-size:13px}
+}
+[dir=rtl] body{font-family:R,'Segoe UI',Tahoma,sans-serif}
+[dir=rtl] .feat ul,[dir=rtl] .plan ul{padding-left:0;padding-right:18px}
+[dir=rtl] nav .brand{margin-right:0;margin-left:auto}
+[dir=rtl] .legend em{margin-left:0;margin-right:auto;padding-left:0;padding-right:10px}
+[dir=rtl] .faq summary::before{transform:rotate(135deg)}
+[dir=rtl] .faq details[open] summary::before{transform:rotate(45deg)}
+[dir=rtl] .ribbon{right:auto;left:-44px;transform:rotate(-45deg)}
+[dir=rtl] .hero .fine b{unicode-bidi:isolate}
+[dir=rtl] .jarcap{direction:rtl}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+ .js .rv,.js .shotrv,.js .jar .lay,.legend li{opacity:1!important;transform:none!important}
+ .js .radar .poly{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<div class="grind"><i id="grind"></i></div>
+
+<header class="lattice">
+ <div class="bar lattice" id="bar">
+  <div class="wrap">
+   <nav>
+    <a class="brand" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#f2a900" stroke-width="2.6"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="#f2a900"/></svg>Attar</a>
+    <a class="l" href="#how" data-ar="كيف يعمل">How it works</a><a class="l" href="#sources" data-ar="المصادر">Sources</a><a class="l" href="#price" data-ar="الأسعار">Pricing</a><a class="l" href="#faq" data-ar="الأسئلة">Questions</a>
+    <div class="toggle" id="langTog" role="group" aria-label="Language">
+     <span class="pill" id="langPill"></span>
+     <button type="button" data-lang="en" aria-pressed="true">EN</button>
+     <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+    <a class="btn ln" href="https://drive.google.com/file/d/1OMEf14bGgt48-hujElhoI1yEf9xIj1ho/view?usp=drive_link" target="_blank" rel="noopener" data-ar="نسخة تجريبية مجانية">Free trial</a>
+   </nav>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <span class="ar" id="heroEyebrow">عطار</span>
+    <h1 data-ar="محطة تركيب التوابل والبهارات لفرق البحث والتطوير">The formulation bench for seasoning R&amp;D</h1>
+    <p data-ar="صِغ التركيبة، تحقّق منها، اضبط هدف الصوديوم، واطبع المواصفة. محطة عمل واحدة على ويندوز. كل تركيباتك تبقى على جهازك.">Formulate, check, hit a sodium target, print the spec. One Windows bench. Every formula stays on your computer.</p>
+    <div class="cta"><a class="btn sa" href="https://drive.google.com/file/d/1OMEf14bGgt48-hujElhoI1yEf9xIj1ho/view?usp=drive_link" target="_blank" rel="noopener" data-ar="حمّل النسخة التجريبية (١٤ يومًا)">Download the 14-day trial</a><a class="btn ln" href="#price" data-ar="اطّلع على الأسعار">See pricing</a></div>
+    <div class="fine" data-ar="ويندوز ١٠ و١١، ٦٤ بت &middot; يعمل دون إنترنت &middot; بلا حساب &middot; <b>الإنجليزية والعربية</b>">Windows 10 and 11, 64-bit · Works offline · No account · <b>English and العربية</b></div>
+   </div>
+   <div>
+    <div class="jarwrap">
+     <svg class="jar" id="jar" viewBox="0 0 170 330" role="img" aria-label="A jar filling with the ten spices of a baharat blend, in proportion by weight">
+      <defs>
+       <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/>
+        <stop offset=".72" stop-color="#000" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+       </linearGradient>
+       <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#f2a900" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc63f" stop-opacity=".9"/><stop offset="1" stop-color="#b87c00" stop-opacity=".75"/>
+       </linearGradient>
+       <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gc"/><feBlend in="SourceGraphic" in2="gc" mode="multiply"/></filter>
+       <path id="body" d="M26 92 C26 72 54 68 58 50 L112 50 C116 68 144 72 144 92 L144 296 C144 308 136 316 124 316 L46 316 C34 316 26 308 26 296 Z"/>
+       <clipPath id="inner"><use href="#body"/></clipPath>
+      </defs>
+      <rect class="cap" x="54" y="16" width="62" height="22" rx="5"/>
+      <rect class="cap" x="58" y="36" width="54" height="12" rx="2"/>
+      <use href="#body" class="glass"/>
+      <g clip-path="url(#inner)" filter="url(#grain)" id="layers"></g>
+      <use href="#body" class="shine"/>
+     </svg>
+     <ul class="legend" id="legend"></ul>
+    </div>
+    <p class="jarcap" data-ar="بهارات (Baharat)، حسب الوزن. <u class="re" id="repourAr">امزجها من جديد</u>">Baharat (بهارات), by weight. <u id="repour">Blend it again</u></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<div class="nums">
+ <div class="wrap">
+  <div><b data-n="258">0</b><span data-ar="تركيبة أولية جاهزة">starting formulations</span></div>
+  <div><b data-n="5221">0</b><span data-ar="حكم إضافات كودكس تم فحصه">Codex additive provisions checked</span></div>
+  <div><b data-n="135">0</b><span data-ar="مادة بأسماء عربية">ingredients with Arabic names</span></div>
+  <div><b data-n="0">0</b><span data-ar="بايت يُرسَل إلى أي خادم">bytes sent to any server</span></div>
+ </div>
+</div>
+
+<section id="how" style="padding-bottom:40px">
+ <div class="wrap">
+  <div class="stage shotrv"><div class="frame"><img src="img/bench.jpg" alt="The Attar bench: a seasoning with its ingredient list, the jar of layers, the flavour profile and the checks" data-alt-ar="محطة عطار: تركيبة بقائمة موادّها، وبرطمان الطبقات، والملف النكهي، والفحوص" loading="lazy"></div></div>
+  <div class="kick rv" style="margin-top:72px"><p class="eyebrow" data-ar="كيف يعمل">How it works</p><h2 data-ar="من الفكرة إلى المواصفة المعتمدة">Idea to signed-off specification</h2></div>
+  <div class="steps">
+   <div class="rv"><h3 data-ar="التركيب">Formulate</h3><p data-ar="بالنسبة المئوية أو الجرام أو الكوب. اضبط المجموع على ١٠٠ بنقرة واحدة.">Per cent, grams or cups. Scale to 100 in one click.</p></div>
+   <div class="rv"><h3 data-ar="الفحص">Check</h3><p data-ar="السيولة، التشتت، مسببات الحساسية، اللون، وحدود الإضافات. كل فحص يذكر مصدره.">Flow, dispersion, allergens, colour, additive limits. Each check cites its source.</p></div>
+   <div class="rv"><h3 data-ar="التطبيق">Apply</h3><p data-ar="حدّد نسبة الاستخدام، واقرأ الجرعة في الغذاء النهائي.">Set a use rate. Read the dose in the finished food.</p></div>
+   <div class="rv"><h3 data-ar="إصدار المواصفة">Specify</h3><p data-ar="مواصفة بحجم A4، ومسودّة بطاقة بيان، وخانات توقيع. كل حفظ يُسجَّل كنسخة.">A4 spec sheet, label draft, signature boxes. Every save versioned.</p></div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <div class="feat">
+   <div class="rv"><h3 data-ar="اضبط هدف الصوديوم، لا تخمّنه">Hit a sodium target, not a guess</h3><p data-ar="اكتب الصوديوم المطلوب لكل ١٠٠ جرام. يحسب عطار نسبة الملح ويُبقي باقي النسب ثابتة.">Type the sodium you need per 100 g. Attar solves the salt and holds every other share steady.</p><ul class="tags"><li data-ar="ستة أملاح صوديوم">Six sodium salts</li><li data-ar="مكافئ الملح ×٢٫٥">Salt equivalent ×2.5</li><li data-ar="حدود الادّعاء الأوروبية">EU claim thresholds</li></ul></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/sodium.jpg" alt="The sodium tab: sources of sodium in the seasoning and the target solver" data-alt-ar="تبويب الصوديوم: مصادر الصوديوم في التوابل وحلّال الهدف" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat flip">
+   <div class="rv"><h3 data-ar="حدود كودكس، مطبّقة على تركيبتك">Codex limits, checked on your formula</h3><p data-ar="استورد CXS 192 مرة واحدة. بعدها يُقارَن كل مضاف بحدّه الأقصى، في التوابل كما تُباع وفي الغذاء الذي تدخل فيه.">Import CXS 192 once. Every additive is then set against its maximum, as sold and in the food it goes into.</p><ul class="tags"><li data-ar="الجدول ١ = الجدول ٢، وإلا رُفض الملف">Table 1 = Table 2, or the file is refused</li><li data-ar="الحدود الجماعية">Group limits</li><li data-ar="مضافات GMP">GMP additives</li><li data-ar="نقاوة JECFA">JECFA purity</li></ul></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/additives.jpg" alt="The Codex additives tab on the bench, comparing each additive with the maximum for the seasoning and for the finished food" data-alt-ar="تبويب مضافات كودكس: مقارنة كل مضاف بالحد الأقصى للتوابل وللغذاء النهائي" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div class="rv"><h3 data-ar="٢٥٨ تركيبة أولية">258 starting formulations</h3><p data-ar="١٨٦ خلطة كلاسيكية و٧٢ توابل صناعية، كلها نقاط بداية مبنية على ممارسات منشورة، لا منتجات جاهزة. افتح واحدة، اضبطها، واحفظها باسمك.">186 classic blends, 72 industrial seasonings. Starting points built on published practice, not finished products. Open one, tune it, save it as yours.</p><ul class="tags"><li data-ar="ثماني مناطق">Eight regions</li><li data-ar="من الوجبات الخفيفة إلى الصلصات">Snacks to sauces</li><li data-ar="قارن ثلاث ملفات نكهة">Compare three profiles</li></ul></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/library.jpg" alt="The library filtered to South Asia, showing spice blends with their Arabic names" data-alt-ar="المكتبة مُصفّاة على جنوب آسيا، تعرض خلطات بهارات بأسمائها العربية" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat flip">
+   <div class="rv"><h3 data-ar="مبني للعمل بالعربية">Built to work in Arabic</h3><p data-ar="بنقرة واحدة. المحطة كلها من اليمين لليسار: الفحوص والجداول والمكتبة والمواصفة.">One click. The whole bench, right to left: checks, tables, library, spec sheet.</p><ul class="tags"><li data-ar="كل مادة باسميها">Both names, every ingredient</li><li data-ar='<span lang="en">coriander</span> تجد كزبرة'><span lang="ar">كزبرة</span> finds coriander</li><li data-ar="دليل مستخدم بالعربية">Arabic user guide</li></ul></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/arabic.jpg" alt="The whole interface in Arabic, right to left: a kabsa blend with Arabic ingredient names, the jar, the profile and the checks" data-alt-ar="الواجهة كاملة بالعربية من اليمين لليسار: خلطة كبسة بأسماء مكوّنات عربية، والبرطمان، والملف النكهي، والفحوص" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div class="rv"><h3 data-ar="أطلس لرفّ التوابل">An atlas of the spice rack</h3><p data-ar="٦٥ نباتًا و٧٠ مادة وظيفية. اضبط درجات النكهة حسب لجنة التذوق الخاصة بك، وكل شيء في التطبيق يتبع أرقامك.">65 botanicals, 70 functional ingredients. Calibrate the flavour scores to your own panel and everything follows them.</p><ul class="tags"><li data-ar="التوافقات">Pairings</li><li data-ar="ملف نكهة مستهدف ← خلطة">Target profile → blend</li><li data-ar="موادّك الخاصة">Your own ingredients</li></ul></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/atlas.jpg" alt="The spice atlas showing green cardamom with its flavour profile" data-alt-ar="أطلس التوابل يعرض الهيل الأخضر مع ملفه النكهي" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat flip">
+   <div class="rv"><h3 data-ar="ما يتوافق مع ماذا، وحسابات المحطة">What goes with what, and the bench maths</h3><p data-ar="خريطة توافقات للاستبدال. ثم المناخل، وتصميم الخلطات المسبقة، وتبديل المستخلصات، ونشاط الماء، وخطط المعاينة، والتسعير، وطبيب خلطات للمرارة والتكتّل والبقع وتلاشي اللون.">A pairings map for substitution. Then sieves, premixes, extract swaps, water activity, sampling, costing, and a blend doctor for caking, specks and fading colour.</p></div>
+   <div class="rv" style="--d:.12s"><div class="frame"><img src="img/pairings-dark.jpg" alt="The pairings view in dark mode" data-alt-ar="عرض التوافقات بالوضع الداكن" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="src" id="sources">
+ <div class="wrap">
+  <div class="kick rv"><p class="eyebrow" data-ar="المصادر">Sources</p><h2 data-ar="لكل رقم مصدر">Every number has a source</h2><p data-ar="لا رقم مُختلَق. وما كان غير مؤكّد حُذف.">No figure is invented. Uncertain ones are left out.</p></div>
+  <div class="cols">
+   <div class="rv"><h3 data-ar="الممارسة الصناعية">Industrial practice</h3><p data-ar="<i>Handbook of Industrial Seasonings</i> (١٩٩٤): الجرعات، وترتيب الإضافة، وحدود الجودة. موثّق حسب القسم."><i>Handbook of Industrial Seasonings</i> (1994): doses, order of addition, quality limits. Cited by section.</p></div>
+   <div class="rv" style="--d:.1s"><h3 data-ar="النباتات">The botanicals</h3><p data-ar="<i>The Spice Bible</i> (٢٠٠٨): الدرجات، والحرارة، وملاحظات المطبخ. موثّق حسب الصفحة."><i>The Spice Bible</i> (2008): grades, heat, kitchen notes. Cited by page.</p></div>
+   <div class="rv" style="--d:.2s"><h3 data-ar="التشريعات والمعايير">Regulation and standards</h3><p data-ar="كودكس CXS 192 وCXG 36، ولوائح الاتحاد الأوروبي 1169/2011 و1924/2006، وطرق ISO، ومناخل ASTM E11.">Codex CXS 192 and CXG 36, EU 1169/2011 and 1924/2006, ISO methods, ASTM E11 sieves.</p></div>
+  </div>
+  <p class="rv" style="color:var(--soft);font-size:14.5px;margin-top:28px" data-ar="أداة للتطوير، لا استشارة قانونية. لا علاقة للتطبيق بالناشرين أو هيئات المعايير التي يستشهد بها.">A development tool, not legal advice. Not affiliated with the publishers or standards bodies it cites.</p>
+ </div>
+</section>
+
+
+<section class="lattice profile-band" style="color:#e6efea">
+ <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:center">
+  <div class="rv">
+   <p class="eyebrow" data-ar="الملف النكهي">Flavour profile</p>
+   <h2 style="font-size:clamp(28px,3.2vw,38px)" data-ar="لكل خلطة ملفها النكهي">Every blend gets a profile</h2>
+   <p style="color:#c8d8d0;font-size:18px;max-width:30em" data-ar="أربع عشرة نغمة، مرجّحة بمقدار كل مادة وبمدى قوّة حضورها. اضبطها حسب لجنتك، وكل ملف نكهي في التطبيق يتبع أرقامك.">Fourteen notes, weighted by dose and by how loud each spice is. Calibrate them to your panel, and every profile follows your numbers.</p>
+  </div>
+  <div class="rv" style="--d:.12s">
+   <svg class="radar dark" id="radar" viewBox="0 0 320 300" role="img" aria-label="The flavour profile Attar draws for baharat: strongest on warm and pungent, then sweet, fresh and earthy" data-alt-ar="الملف النكهي الذي يرسمه عطار للبهارات: أقوى حضور للدفء والحدّة، ثم الحلاوة والانتعاش والترابية"></svg>
+   <p style="text-align:center;color:#8fa89d;font-size:14px;margin-top:8px" data-ar="بهارات (Baharat)، كما يقرأها عطار">Baharat (بهارات), as Attar reads it</p>
+  </div>
+ </div>
+</section>
+
+<section id="price">
+ <div class="wrap">
+  <div class="kick rv"><p class="eyebrow" data-ar="الأسعار">Pricing</p><h2 data-ar="شهري أو سنوي أو دائم">Monthly, annual, or perpetual</h2><p data-ar="١٤ يومًا تجربة مجانية. اختر الخطة التي تناسبك. الأسعار كلّها بالدولار الأمريكي.">14 days free. Pick whichever plan fits. Prices in US dollars.</p></div>
+
+  <div class="price">
+   <div class="plan rv">
+    <h3 data-ar="شهري">Monthly</h3><p class="tagline" data-ar="بلا التزام طويل، يُلغى في أي وقت.">No long commitment, cancel any time.</p>
+    <div class="amt">$19 <small data-ar="شهريًا">/month</small></div>
+    <ul class="tags"><li data-ar="التطبيق كاملًا">Whole app</li><li data-ar="تحديثات طوال الاشتراك">Updates while subscribed</li><li data-ar="إلغاء من غير سؤال">Cancel, no questions</li></ul>
+    <a class="btn dk" href="#buy" data-ar="تواصل للشراء">Contact to buy</a>
+   </div>
+   <div class="plan main rv" style="--d:.1s">
+    <span class="ribbon" data-ar="الأكثر شراءً">Most bought</span>
+    <h3 data-ar="سنوي">Annual</h3><p class="tagline" data-ar="لكل مقعد، كمصروف تشغيلي.">Per seat, as an operating cost.</p>
+    <div class="amt">$99 <small data-ar="لكل مقعد سنويًا">per seat, per year</small></div>
+    <ul class="tags"><li data-ar="تحديثات مستمرة">Updates throughout</li><li data-ar="تشغيلي لا رأسمالي">Opex, not capex</li><li data-ar="التحويل لدائم في أي وقت">Switch to perpetual</li></ul>
+    <a class="btn sa" href="#buy" data-ar="تواصل للشراء">Contact to buy</a>
+   </div>
+   <div class="plan rv" style="--d:.2s">
+    <h3 data-ar="دائم">Perpetual</h3><p class="tagline" data-ar="فنّي واحد، جهاز واحد.">One technologist, one computer.</p>
+    <div class="amt">$249 <small data-ar="دفعة واحدة">one-off</small></div>
+    <ul class="tags"><li data-ar="دائم">Perpetual</li><li data-ar="تحديثات لعام">A year of updates</li><li data-ar="التطبيق كاملًا">Whole app</li></ul>
+    <a class="btn dk" href="#buy" data-ar="تواصل للشراء">Contact to buy</a>
+   </div>
+  </div>
+
+  <p class="pricenote rv" data-ar="<b>العرض الوحيد:</b> خصم <b>٥٠٪</b> لأول عشرة عملاء، على أي من الخطط الثلاث. تواصل لحجز مكانك."><b>The only offer:</b> <b>50% off</b> for the first ten customers, on any of the three plans. Get in touch to claim your spot.</p>
+
+  <div id="buy" class="kick rv" style="margin-top:34px;scroll-margin-top:90px">
+   <p class="eyebrow" data-ar="للشراء">To buy</p>
+   <h2 data-ar="تواصل معي مباشرة">Get in touch directly</h2>
+   <p data-ar="قل لي أي خطة تناسبك، وسأرسل لك مفتاح الترخيص بعد الدفع. نفس جهات التواصل في صفحة الدعم.">Tell me which plan suits you, and I'll send your licence key once paid. Same contacts as the support page.</p>
+  </div>
+  <div class="price" style="margin-top:22px">
+   <div class="plan rv">
+    <h3 data-ar="واتساب">WhatsApp</h3><p class="tagline" data-ar="أسرع رد، عادة خلال ساعات.">Fastest reply, usually within hours.</p>
+    <p style="font:700 20px K,sans-serif" dir="ltr">+20 115 911 1255</p>
+    <a class="btn sa" href="https://wa.me/201159111255?text=مرحبًا،%20أريد%20شراء%20عطار" target="_blank" rel="noopener" data-ar="راسلني على واتساب">Message me on WhatsApp</a>
+   </div>
+   <div class="plan rv" style="--d:.1s">
+    <h3 data-ar="البريد الإلكتروني">E-mail</h3><p class="tagline" data-ar="لمن يفضّل التفاصيل كتابةً.">For anyone who prefers it in writing.</p>
+    <p style="font:700 18px K,sans-serif;word-break:break-all" dir="ltr">be.shehab19@gmail.com</p>
+    <a class="btn dk" href="mailto:be.shehab19@gmail.com?subject=%D8%B4%D8%B1%D8%A7%D8%A1%20%D8%B9%D8%B7%D8%A7%D8%B1" data-ar="راسلني بالبريد">Write to me by e-mail</a>
+   </div>
+   <div class="plan rv" style="--d:.2s">
+    <h3 data-ar="لينكدإن">LinkedIn</h3><p class="tagline" data-ar="Abdelrahman Mohamed.">Abdelrahman Mohamed.</p>
+    <p style="font:700 16px R,sans-serif">Abdelrahman Mohamed</p>
+    <a class="btn ln" href="https://www.linkedin.com/in/abdelrahman-mohamed-5745231b9/" target="_blank" rel="noopener" data-ar="افتح الملف الشخصي">Open the profile</a>
+   </div>
+  </div>
+
+  <div class="faq" style="margin-top:8px">
+   <details class="rv">
+    <summary data-ar="تحتاج موافقة مديرك؟">Need your manager's sign-off?</summary>
+    <p data-ar="انسخ هذا في رسالة: «أريد الحصول على عطار لعملنا في التركيب. فهو يفحص كل خلطة بحدود إضافات كودكس ويطبع مواصفة جاهزة، وهو ما يستغرق مني الآن وقتًا طويلًا يدويًا. المقعد الواحد ٢٤٩ دولارًا دفعة واحدة (أو ١٩ دولارًا شهريًا)، وهناك نسخة تجريبية مجانية لمدة ١٤ يومًا قبل أي التزام. هل يمكن اعتماده كمصروف؟»">Copy this into an e-mail: "I'd like to get Attar for our formulation work. It checks every blend against Codex additive limits and prints a ready specification, which currently takes me a long time by hand. One seat is $249 one-off (or $19/month), with a 14-day free trial before any commitment. Could we expense it?"</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+ <div class="wrap faq">
+  <div class="kick rv" style="margin-bottom:12px"><h2 data-ar="الأسئلة">Questions</h2></div>
+  <div class="rv">
+  <details><summary data-ar="كيف أحصل على مفتاح الترخيص؟">How do I get my licence key?</summary><p data-ar="بالبريد الإلكتروني خلال يوم عمل واحد. افتح عطار، المساعدة ← الترخيص، الصق مفتاح <code>ATTAR1-</code>، واضغط تفعيل. بلا إنترنت، وبلا حساب.">By e-mail within one working day. Open Attar, Help → Licence, paste the <code>ATTAR1-</code> key, press Activate. No internet, no account.</p></details>
+  <details><summary data-ar="أين تُحفَظ تركيباتي؟">Where are my formulas stored?</summary><p data-ar="على جهازك. لا شيء يُرفَع. احفظ نسخة احتياطية من كل شيء في ملف واحد من قائمة الملف.">On your computer. Nothing is uploaded. Back everything up to one file from the File menu.</p></details>
+  <details><summary data-ar="ماذا يحدث عند انتهاء التجربة؟">What happens when the trial ends?</summary><p data-ar="يتحوّل عطار للقراءة فقط. التركيبات تُفتَح كما هي؛ الحفظ والتصدير ينتظران المفتاح. لا شيء يُفقَد.">Attar goes read-only. Formulas still open; saving and exports wait for a key. Nothing is lost.</p></details>
+  <details><summary data-ar="هل يعمل التطبيق بالعربية؟">Does the app work in Arabic?</summary><p data-ar="نعم، الواجهة كاملة، من اليمين لليسار، مع دليل مستخدم بالعربية. أسماء مضافات كودكس تبقى بالإنجليزية كما ينشرها كودكس.">Yes, the whole interface, right to left, with an Arabic user guide. Codex additive names stay in English, as Codex publishes them.</p></details>
+  <details><summary data-ar="هل يمكن مشاركة التركيبات مع الزملاء؟">Can I share formulas with colleagues?</summary><p data-ar="نعم. أرسلها كملف <code>.attar</code>؛ موادّك الخاصة تنتقل داخله. مقعد واحد لكل شخص.">Yes. Send it as an <code>.attar</code> file; your own ingredients travel inside it. One seat per person.</p></details>
+  <details><summary data-ar="هل يُغني عن المراجعة التنظيمية؟">Does it replace regulatory review?</summary><p data-ar="لا. هو يساعدك على التحضير. البطاقة النهائية وكل مضاف يجب فحصهما دائمًا وفق قانون كل سوق.">No. It helps you prepare. The final label and every additive must still be checked against the law of each market.</p></details>
+  <details><summary data-ar="ويندوز يقول إن الناشر غير معروف.">Windows says the publisher is unknown.</summary><p data-ar="[احذف هذه الإجابة بعد توقيع المثبّت رقميًا.] اختر «More info»، ثم «Run anyway». يُثبَّت التطبيق في مجلد المستخدم الخاص بك، بلا صلاحيات إدارية.">[Remove once the installer is code-signed.] Choose "More info", then "Run anyway". It installs in your user folder, no admin rights.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer class="lattice">
+ <div class="wrap"><span data-ar="&copy; ٢٠٢٦ Attar Co.">&copy; 2026 Attar Co.</span><span><a href="legal/eula.html" data-ar="اتفاقية الترخيص">Licence agreement</a> &middot; <a href="legal/privacy.html" data-ar="الخصوصية">Privacy</a> &middot; <a href="legal/refunds.html" data-ar="الاسترجاع">Refunds</a> &middot; <a href="legal/support.html" data-ar="الدعم">Support</a></span></div>
+</footer>
+
+<script>
+(function(){
+ 'use strict';
+ var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* ---- the jar: real baharat, real spice colours, proportional layers ---- */
+ var MIX = [
+  ['#2B2624','Black pepper','فلفل أسود',25],
+  ['#5B3B2A','Allspice','بهار حلو',15],
+  ['#8C6C3F','Cumin','كمون',12],
+  ['#B8A272','Coriander','كزبرة',12],
+  ['#A0612F','Cinnamon','قرفة',10],
+  ['#C8402A','Paprika','بابريكا',10],
+  ['#8FA05A','Cardamom','حبهان',5],
+  ['#4A2618','Cloves','قرنفل',4],
+  ['#7A4E2E','Nutmeg','جوزة الطيب',4],
+  ['#D8B266','Ginger','زنجبيل',3]
+ ];
+ var jar=document.getElementById('jar'), layers=document.getElementById('layers'), legend=document.getElementById('legend');
+ var TOP=92, H=224, y=TOP+H, lay=[], NS='http://www.w3.org/2000/svg';
+ MIX.forEach(function(m,i){
+  var h=m[3]/100*H; y-=h;
+  var r=document.createElementNS(NS,'rect');
+  r.setAttribute('class','lay'); r.setAttribute('x','24'); r.setAttribute('y',y.toFixed(1));
+  r.setAttribute('width','122'); r.setAttribute('height',(h+.6).toFixed(1)); r.setAttribute('fill',m[0]);
+  r.style.setProperty('--d',(i*0.1).toFixed(2)+'s');
+  layers.appendChild(r); lay.push(r);
+  var li=document.createElement('li');
+  li.style.setProperty('--d',(0.25+i*0.08).toFixed(2)+'s');
+  li.innerHTML='<b style="background:'+m[0]+'"></b><span lang="ar">'+m[2]+'</span><em>'+m[3]+'%</em>';
+  li.title=m[1];
+  legend.appendChild(li);
+ });
+ function pour(){
+  jar.classList.remove('pour'); document.body.classList.remove('jar-on');
+  void jar.offsetWidth;
+  jar.classList.add('pour'); document.body.classList.add('jar-on');
+ }
+ if(!reduce){ requestAnimationFrame(function(){ setTimeout(pour,180); }); }
+ else { document.body.classList.add('jar-on'); }
+ jar.addEventListener('click',pour);
+ document.getElementById('repour').addEventListener('click',pour);
+ document.addEventListener('click',function(e){ if(e.target.closest('#repourAr')) pour(); });
+
+ /* ---- the radar Attar draws for that blend ---- */
+ (function(){
+  var AX=['Heat','Pungent','Warm','Sweet','Anise','Citrus','Herbal','Fresh','Floral','Earthy','Bitter','Smoky','Sour','Savory'];
+  var AX_AR=['حرارة','حِدّة','دفء','حلاوة','يانسون','حمضيات','عشبي','انتعاش','زهري','ترابية','مرارة','تدخين','حموضة','أومامي'];
+  var V=[0.38,1.70,2.06,0.91,0,0.15,0.04,0.82,0.23,0.82,0.21,0.04,0,0.13];
+  var s=document.getElementById('radar'), cx=160, cy=150, R=104, n=AX.length;
+  window.drawRadar=function(){
+  var out='', labels=(document.documentElement.getAttribute('lang')==='ar')?AX_AR:AX;
+  for(var ring=1;ring<=3;ring++){
+   var p=[]; for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n,r=R*ring/3;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));}
+   out+='<polygon class="grid" points="'+p.join(' ')+'"/>';
+  }
+  var pts=[];
+  for(var i=0;i<n;i++){
+   var a=-Math.PI/2+i*2*Math.PI/n;
+   out+='<line class="ax" x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'"/>';
+   var rr=R*V[i]/3; pts.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1));
+   var lx=cx+(R+20)*Math.cos(a), ly=cy+(R+20)*Math.sin(a);
+   var anc=Math.abs(Math.cos(a))<0.25?'middle':(Math.cos(a)>0?'start':'end');
+   out+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+anc+'">'+labels[i]+'</text>';
+  }
+  out+='<polygon class="poly" points="'+pts.join(' ')+'"/>';
+  s.innerHTML=out;
+  };
+  window.drawRadar();
+ })();
+
+ /* ---- reveal on scroll ---- */
+ var io=null;
+ if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(es){
+   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -12% 0px',threshold:.15});
+  document.querySelectorAll('.rv,.shotrv,.steps div,.radar').forEach(function(el){ io.observe(el); });
+ } else {
+  document.querySelectorAll('.rv,.shotrv,.steps div,.radar').forEach(function(el){ el.classList.add('in'); });
+ }
+
+ /* ---- counters: run up, then settle ---- */
+ function count(el){
+  var target=+el.dataset.n, t0=null, dur=1100;
+  if(!target){ el.textContent='0'; return; }
+  function step(t){
+   if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+   el.textContent=Math.round(target*e).toLocaleString('en-US');
+   if(k<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+ }
+ var nums=document.querySelectorAll('.nums b');
+ if(reduce||!('IntersectionObserver' in window)){ nums.forEach(function(b){ b.textContent=(+b.dataset.n).toLocaleString('en-US'); }); }
+ else{
+  var io2=new IntersectionObserver(function(es){
+   es.forEach(function(e){ if(e.isIntersecting){ count(e.target); io2.unobserve(e.target); } });
+  },{threshold:.6});
+  nums.forEach(function(b){ io2.observe(b); });
+ }
+
+ /* ---- scroll: progress line and sticky bar ---- */
+ var grind=document.getElementById('grind'), bar=document.getElementById('bar'), tick=false;
+ function onScroll(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  grind.style.width=(h>0?Math.min(1,scrollY/h)*100:0)+'%';
+  bar.classList.toggle('stuck',scrollY>40);
+  tick=false;
+ }
+ addEventListener('scroll',function(){ if(!tick){ requestAnimationFrame(onScroll); tick=true; } },{passive:true});
+ onScroll();
+
+ /* ---- language toggle: English / Arabic, full RTL swap ---- */
+ var langTog=document.getElementById('langTog'), langPill=document.getElementById('langPill');
+ var html=document.getElementById('html');
+ function movePill2(btn){ langPill.style.left=btn.offsetLeft+'px'; langPill.style.width=btn.offsetWidth+'px'; }
+ var TITLE_AR='عطار: محطة تركيب التوابل والبهارات';
+ var TITLE_EN=document.getElementById('pageTitle').textContent;
+ var DESC_AR='عطار محطة عمل على ويندوز لتركيب التوابل والبهارات: تركيبات، وفحوص موثّقة المصدر، وحدود إضافات كودكس، وأهداف صوديوم، ومسودّات بطاقات بيان، ومواصفات جاهزة. بالإنجليزية والعربية. يعمل دون إنترنت.';
+ var DESC_EN=document.getElementById('pageDesc').getAttribute('content');
+ function setLang(lang){
+  var isAr=lang==='ar';
+  html.setAttribute('lang',lang);
+  html.setAttribute('dir',isAr?'rtl':'ltr');
+  langTog.querySelectorAll('button').forEach(function(b){
+   var on=b.dataset.lang===lang; b.setAttribute('aria-pressed',on?'true':'false'); if(on) movePill2(b);
+  });
+  document.getElementById('pageTitle').textContent=isAr?TITLE_AR:TITLE_EN;
+  document.getElementById('pageDesc').setAttribute('content',isAr?DESC_AR:DESC_EN);
+  document.getElementById('heroEyebrow').textContent=isAr?'Attar':'عطار';
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+   if(el.dataset.en===undefined) el.dataset.en=el.innerHTML;
+   el.innerHTML=isAr?el.dataset.ar:el.dataset.en;
+  });
+  document.querySelectorAll('img[data-alt-ar]').forEach(function(img){
+   if(img.dataset.altEn===undefined) img.dataset.altEn=img.getAttribute('alt');
+   img.setAttribute('alt',isAr?img.dataset.altAr:img.dataset.altEn);
+  });
+  var radarSvg=document.getElementById('radar');
+  if(radarSvg.dataset.altEn===undefined) radarSvg.dataset.altEn=radarSvg.getAttribute('aria-label');
+  radarSvg.setAttribute('aria-label',isAr?radarSvg.getAttribute('data-alt-ar'):radarSvg.dataset.altEn);
+  if(window.drawRadar) window.drawRadar();
+  document.querySelectorAll('footer a[href^="legal/"]').forEach(function(a){
+   if(a.dataset.hrefBase===undefined) a.dataset.hrefBase=a.getAttribute('href');
+   a.setAttribute('href', a.dataset.hrefBase+(isAr?'?lang=ar':''));
+  });
+  try{ localStorage.setItem('attar-site-lang', lang); }catch(e){}
+ }
+ langTog.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setLang(b.dataset.lang); });
+ addEventListener('resize',function(){ movePill2(langTog.querySelector('[aria-pressed=true]')); });
+ var qsLang=new URLSearchParams(location.search).get('lang');
+ var savedLang=null; try{ savedLang=localStorage.getItem('attar-site-lang'); }catch(e){}
+ if(qsLang==='ar'||savedLang==='ar'){ setLang('ar'); } else { movePill2(langTog.querySelector('[aria-pressed=true]')); }
+})();
+</script>
+</body>
+</html>
