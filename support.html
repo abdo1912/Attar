@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" id="html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title id="pageTitle">Support - Attar</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:K;font-weight:700;src:url(../fonts/reem-kufi-latin-700-normal.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A,U+0030-0039;font-display:swap}
+@font-face{font-family:K;font-weight:700;src:url(../fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:R;font-weight:400;src:url(../fonts/readex-pro-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:R;font-weight:600;src:url(../fonts/readex-pro-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:R;font-weight:400;src:url(../fonts/readex-pro-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+@font-face{font-family:R;font-weight:600;src:url(../fonts/readex-pro-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFC;font-display:swap}
+:root{
+ --rail:#0f2e25;--saffron:#f2a900;
+ --ink:#11211c;--soft:#566760;--line:#dde6e1;--wash:#f1f5f3;--paper:#fff;
+ --settle:cubic-bezier(.16,1.04,.3,1);
+}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 R,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--rail)}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}
+header{background:var(--rail);color:#e6efea;padding:22px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font:700 22px K,sans-serif;text-decoration:none;color:#e6efea}
+.brand svg{width:26px;height:26px;flex:0 0 26px}
+.hgroup{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a.back{color:#cfe0d8;text-decoration:none;font-size:14.5px;border-bottom:1px solid rgba(207,224,216,.4)}
+header a.back:hover{color:var(--saffron);border-color:var(--saffron)}
+.toggle{display:inline-flex;position:relative;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px;gap:2px}
+.toggle button{position:relative;z-index:2;border:0;background:none;font:600 13.5px R,sans-serif;color:#cfe0d8;padding:7px 14px;border-radius:999px;cursor:pointer;transition:color .3s ease}
+.toggle button[aria-pressed=true]{color:#231800}
+.toggle .pill{position:absolute;z-index:1;top:4px;bottom:4px;border-radius:999px;background:var(--saffron);transition:left .35s var(--settle),width .35s var(--settle)}
+main{padding:56px 0 72px}
+h1{font:700 34px/1.2 K,sans-serif;margin:0 0 6px}
+.updated{color:var(--soft);font-size:14.5px;margin:0 0 40px}
+h2{font:700 21px K,sans-serif;margin:40px 0 10px}
+h2:first-of-type{margin-top:0}
+p{margin:0 0 14px;color:#2b3b34}
+li{color:#2b3b34;margin:4px 0}
+ul,ol{padding-left:22px;margin:0 0 14px}
+[dir=rtl] ul,[dir=rtl] ol{padding-left:0;padding-right:22px}
+.note{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:15px;color:var(--soft);margin-bottom:34px}
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 28px}
+.contact a{display:block;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .25s var(--settle),box-shadow .25s ease}
+.contact a:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(17,33,28,.35)}
+.contact b{display:block;font-size:14px;color:var(--soft);margin-bottom:4px;font-weight:600}
+.contact span{font-size:15.5px;font-weight:600;word-break:break-word}
+[dir=rtl] .contact a{text-align:right}
+@media (max-width:620px){.contact{grid-template-columns:1fr}}
+code{background:var(--wash);padding:2px 6px;border-radius:5px;font-size:15px}
+footer{color:var(--soft);padding:30px 0 50px;font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--soft);text-decoration:underline}
+footer .wrap{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="../index.html" id="homeLink"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#f2a900" stroke-width="2.6"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="#f2a900"/></svg>Attar</a>
+  <div class="hgroup">
+   <a class="back" href="../index.html" id="backLink" data-ar="العودة إلى الصفحة الرئيسية">Back to the home page</a>
+   <div class="toggle" id="langTog" role="group" aria-label="Language">
+    <span class="pill" id="langPill"></span>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap" id="dir=auto">
+
+<h1 data-ar="الدعم">Support</h1>
+
+<div data-ar="<h2>التواصل</h2>
+<p>راسلنا، أو تواصل معنا عبر واتساب أو لينكدإن. نرد خلال يوم عمل واحد.</p>
+<div class=&quot;contact&quot;>
+ <a href=&quot;https://wa.me/201159111255&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;><b>واتساب</b><span dir=&quot;ltr&quot;>+20 115 911 1255</span></a>
+ <a href=&quot;mailto:be.shehab19@gmail.com&quot;><b>البريد الإلكتروني</b><span dir=&quot;ltr&quot;>be.shehab19@gmail.com</span></a>
+ <a href=&quot;https://www.linkedin.com/in/abdelrahman-mohamed-5745231b9/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;><b>لينكدإن</b><span dir=&quot;ltr&quot;>Abdelrahman Mohamed</span></a>
+</div>"><h2>Contact</h2>
+<p>Write to us, or reach out on WhatsApp or LinkedIn. We reply within one working day.</p>
+<div class="contact">
+ <a href="https://wa.me/201159111255" target="_blank" rel="noopener"><b>WhatsApp</b><span dir="ltr">+20 115 911 1255</span></a>
+ <a href="mailto:be.shehab19@gmail.com"><b>E-mail</b><span dir="ltr">be.shehab19@gmail.com</span></a>
+ <a href="https://www.linkedin.com/in/abdelrahman-mohamed-5745231b9/" target="_blank" rel="noopener"><b>LinkedIn</b><span dir="ltr">Abdelrahman Mohamed</span></a>
+</div></div>
+
+<div class="note" data-ar='قبل المراسلة، يغطي <a href="../index.html#faq">قسم الأسئلة</a> في الصفحة الرئيسية مفاتيح الترخيص ومكان حفظ التركيبات والتجربة ودعم العربية ومشاركة التركيبات، وعادة ما يجيب أسرع من رسالة بريد إلكتروني.'>Before writing in, the <a href="../index.html#faq">Questions section</a> on the home page covers licence keys, where formulas are stored, the trial, Arabic support and sharing formulas, and usually answers faster than an e-mail.</div>
+
+<h2 data-ar="ما يغطيه الدعم">What support covers</h2>
+<ul>
+<li data-ar="تثبيت عطار وتفعيل مفتاح الترخيص">Installing Attar and activating a licence key</li>
+<li data-ar="مفتاح لا يُفعَّل، أو تجربة لا تبدأ">A key that will not activate, or a trial that will not start</li>
+<li data-ar="عطل في التطبيق: فحص أو حساب أو تصدير لا يعمل كما هو موصوف">A fault in the application: a check, a calculation or an export that is not working as described</li>
+<li data-ar="نقل مقعد من جهاز إلى آخر">Moving a seat from one computer to another</li>
+</ul>
+
+<h2 data-ar="ما لا يغطيه الدعم">What support does not cover</h2>
+<p data-ar='عطار أداة مساعدة للتطوير، وليس مصدرًا لاستشارة قانونية أو تنظيمية أو غذائية أو متعلقة بسلامة الغذاء. يمكن للدعم مساعدتك على استخدام التطبيق بشكل صحيح، لكن يبقى عليك التحقق من كل تركيبة وبطاقة بيان وادّعاء وحد إضافة مقابل القانون الساري قبل الاستخدام التجاري، كما هو مذكور في <a href="eula.html">اتفاقية الترخيص</a>.'>Attar is a development aid, not a source of legal, regulatory, nutritional or food-safety advice. Support can help you use the application correctly, but every formula, label, claim and additive limit remains yours to verify against current law before commercial use, as set out in the <a href="eula.html">licence agreement</a>.</p>
+
+<h2 data-ar="الاسترجاع والترخيص">Refunds and licensing</h2>
+<p data-ar='للاسترجاع، راجع <a href="refunds.html">سياسة الاسترجاع</a>. لمعرفة كيفية عمل المقاعد ومفاتيح الترخيص، راجع <a href="../index.html#faq">قسم الأسئلة</a> في الصفحة الرئيسية.'>For a refund, see the <a href="refunds.html">refund policy</a>. For how seats and licence keys work, see the <a href="../index.html#faq">Questions section</a> on the home page.</p>
+
+</main>
+<footer>
+ <div class="wrap"><span data-ar="Attar Co.">Attar Co.</span><span>&middot;</span><span><a href="eula.html" data-ar="اتفاقية الترخيص">Licence agreement</a></span><span>&middot;</span><span><a href="privacy.html" data-ar="الخصوصية">Privacy</a></span><span>&middot;</span><span><a href="refunds.html" data-ar="الاسترجاع">Refunds</a></span><span>&middot;</span><span><a href="support.html" data-ar="الدعم">Support</a></span></div>
+</footer>
+<script>
+(function(){
+ 'use strict';
+ var html=document.getElementById('html');
+ var langTog=document.getElementById('langTog'), langPill=document.getElementById('langPill');
+ function movePill(btn){ langPill.style.left=btn.offsetLeft+'px'; langPill.style.width=btn.offsetWidth+'px'; }
+ var TITLE_EN=document.getElementById('pageTitle').textContent;
+ var TITLE_AR='الدعم';
+ function setLang(lang){
+  var isAr=lang==='ar';
+  html.setAttribute('lang',lang);
+  html.setAttribute('dir',isAr?'rtl':'ltr');
+  langTog.querySelectorAll('button').forEach(function(b){
+   var on=b.dataset.lang===lang; b.setAttribute('aria-pressed',on?'true':'false'); if(on) movePill(b);
+  });
+  document.getElementById('pageTitle').textContent=isAr?TITLE_AR:TITLE_EN;
+  document.querySelectorAll('[data-ar]').forEach(function(el){
+   if(el.dataset.en===undefined) el.dataset.en=el.innerHTML;
+   el.innerHTML=isAr?el.dataset.ar:el.dataset.en;
+  });
+  document.querySelectorAll('a[href^="../index.html"],a[href^="eula.html"],a[href^="privacy.html"],a[href^="refunds.html"],a[href^="support.html"]').forEach(function(a){
+   if(a.dataset.hrefBase===undefined) a.dataset.hrefBase=a.getAttribute('href').split('?')[0];
+   a.setAttribute('href', a.dataset.hrefBase+(isAr?'?lang=ar':''));
+  });
+  try{ localStorage.setItem('attar-site-lang', lang); }catch(e){}
+ }
+ langTog.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setLang(b.dataset.lang); });
+ addEventListener('resize',function(){ movePill(langTog.querySelector('[aria-pressed=true]')); });
+ var qsLang=new URLSearchParams(location.search).get('lang');
+ var savedLang=null; try{ savedLang=localStorage.getItem('attar-site-lang'); }catch(e){}
+ if(qsLang==='ar'||savedLang==='ar'){ setLang('ar'); } else { movePill(langTog.querySelector('[aria-pressed=true]')); }
+})();
+</script>
+</body>
+</html>
